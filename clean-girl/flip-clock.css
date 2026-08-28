@@ -1,0 +1,74 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
+  width: 100%;
+}
+
+.flip-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+  flex-wrap: nowrap;
+}
+
+.flip-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 1.3rem 1.1rem 1rem;
+  text-align: center;
+  flex: 1;
+  box-sizing: border-box;
+}
+
+.flip-inner {
+  background: var(--bg);
+  border-radius: var(--radius-control);
+  padding: 0.6rem 0.3rem;
+  position: relative;
+}
+
+.flip-inner::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 8%;
+  right: 8%;
+  height: 1px;
+  background: var(--border);
+}
+
+.flip-value {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(28px, 8vw, 36px);
+  color: var(--ink);
+  position: relative;
+}
+
+.flip-label {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 11px;
+  color: var(--taupe-dark);
+  letter-spacing: 0.12em;
+  margin-top: 0.6rem;
+}
+
+.flip-divider {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+.divider-dot {
+  width: 4px;
+  height: 4px;
+  background: var(--taupe);
+  border-radius: 50%;
+}

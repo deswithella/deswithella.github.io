@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moon Tracker — Clean Girl</title>
+<link rel="stylesheet" href="clean-girl-design-system.css">
+<link rel="stylesheet" href="moon-tracker.css">
+</head>
+<body>
+
+  <div class="moon-card">
+    <div class="moon-label">
+      <span>moon tracker</span>
+    </div>
+
+    <div class="moon-row">
+      <div class="moon-icon-tile">
+        <div class="moon-icon">
+          <div class="moon-shadow" id="moon-shadow"></div>
+        </div>
+      </div>
+      <div class="moon-text">
+        <div class="moon-phase-name" id="moon-phase-name">loading...</div>
+        <div class="moon-meta" id="moon-meta">-- illuminated · day --</div>
+      </div>
+    </div>
+
+    <div class="moon-dots" id="moon-dots">
+      <div class="moon-dot"></div>
+      <div class="moon-dot"></div>
+      <div class="moon-dot"></div>
+      <div class="moon-dot"></div>
+      <div class="moon-dot"></div>
+      <div class="moon-dot"></div>
+      <div class="moon-dot"></div>
+      <div class="moon-dot"></div>
+    </div>
+  </div>
+
+  <script>
+    function updateMoonTracker() {
+      var synodicMonth = 29.53058867;
+      var knownNewMoon = Date.UTC(2000, 0, 6, 18, 14, 0);
+      var now = new Date();
+      var diffDays = (now.getTime() - knownNewMoon) / 86400000;
+      var phaseDays = ((diffDays % synodicMonth) + synodicMonth) % synodicMonth;
+      var p = phaseDays / synodicMonth;
+
+      var illumination = (1 - Math.cos(2 * Math.PI * p)) / 2;
+      var illumPercent = Math.round(illumination * 100);
+      var dayOfCycle = Math.floor(phaseDays) + 1;
+
+      var phaseName;
+      if (p < 0.0625 || p >= 0.9375) phaseName = 'New Moon';
+      else if (p < 0.1875) phaseName = 'Waxing Crescent';
+      else if (p < 0.3125) phaseName = 'First Quarter';
+      else if (p < 0.4375) phaseName = 'Waxing Gibbous';
+      else if (p < 0.5625) phaseName = 'Full Moon';
+      else if (p < 0.6875) phaseName = 'Waning Gibbous';
+      else if (p < 0.8125) phaseName = 'Last Quarter';
+      else phaseName = 'Waning Crescent';
+
+      var size = 38;
+      var sign = p < 0.5 ? -1 : 1;
+      var offset = sign * illumination * size;
+
+      // ensure the shadow fully clears at true full moon rather than leaving a rounding sliver
+      if (illumPercent >= 100) offset = sign * size;
+
+      document.getElementById('moon-shadow').style.left = offset + 'px';
+      document.getElementById('moon-phase-name').textContent = phaseName;
+      document.getElementById('moon-meta').textContent = illumPercent + '% illuminated · day ' + dayOfCycle;
+
+      var dotIndex = Math.floor(p * 8) % 8;
+      var dots = document.querySelectorAll('#moon-dots .moon-dot');
+      dots.forEach(function (dot, i) {
+        dot.classList.toggle('active', i === dotIndex);
+      });
+    }
+
+    updateMoonTracker();
+    setInterval(updateMoonTracker, 1000 * 60 * 30);
+  </script>
+
+</body>
+</html>

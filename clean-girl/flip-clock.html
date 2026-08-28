@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flip Clock — Clean Girl</title>
+<link rel="stylesheet" href="clean-girl-design-system.css">
+<link rel="stylesheet" href="flip-clock.css">
+</head>
+<body>
+  <div class="flip-wrap">
+    <div class="flip-card">
+      <div class="flip-inner">
+        <div class="flip-value" id="flip-hour">--</div>
+      </div>
+      <div class="flip-label" id="flip-period">--</div>
+    </div>
+    <div class="flip-divider">
+      <div class="divider-dot"></div>
+      <div class="divider-dot"></div>
+    </div>
+    <div class="flip-card">
+      <div class="flip-inner">
+        <div class="flip-value" id="flip-minute">--</div>
+      </div>
+      <div class="flip-label" id="flip-day">---</div>
+    </div>
+  </div>
+  <script>
+    function updateFlipClock() {
+      var now = new Date();
+      var h = now.getHours();
+      var m = now.getMinutes();
+      var period = h >= 12 ? 'PM' : 'AM';
+      var h12 = h % 12;
+      if (h12 === 0) h12 = 12;
+      var mStr = m < 10 ? '0' + m : '' + m;
+      var days = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
+      document.getElementById('flip-hour').textContent = h12;
+      document.getElementById('flip-minute').textContent = mStr;
+      document.getElementById('flip-period').textContent = period;
+      document.getElementById('flip-day').textContent = days[now.getDay()];
+    }
+    updateFlipClock();
+    setInterval(updateFlipClock, 15000);
+  </script>
+</body>
+</html>

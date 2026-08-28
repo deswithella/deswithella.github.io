@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Focus Timer</title>
+<link rel="stylesheet" href="clean-girl-design-system.css">
+<link rel="stylesheet" href="focus-timer.css">
+</head>
+<body>
+
+<div class="timer-card">
+  <p class="timer-title">Focus time</p>
+
+  <div id="display" class="timer-display">25:00</div>
+
+  <div class="timer-controls">
+    <label for="minutes">minutes</label>
+    <input type="range" id="minutes" min="1" max="90" value="25" step="1" />
+    <span id="minutes-out">25</span>
+  </div>
+
+  <div class="timer-buttons">
+    <button id="start-btn">start</button>
+    <button id="pause-btn">pause</button>
+    <button id="reset-btn">reset</button>
+  </div>
+
+  <p id="status" class="timer-status">ready when you are</p>
+</div>
+
+<script>
+(function() {
+  var minutesInput = document.getElementById('minutes');
+  var minutesOut = document.getElementById('minutes-out');
+  var display = document.getElementById('display');
+  var status = document.getElementById('status');
+  var startBtn = document.getElementById('start-btn');
+  var pauseBtn = document.getElementById('pause-btn');
+  var resetBtn = document.getElementById('reset-btn');
+
+  var totalSeconds = parseInt(minutesInput.value, 10) * 60;
+  var remaining = totalSeconds;
+  var timerId = null;
+
+  function formatTime(s) {
+    var m = Math.floor(s / 60);
+    var sec = s % 60;
+    return (m < 10 ? '0' + m : m) + ':' + (sec < 10 ? '0' + sec : sec);
+  }
+
+  function updateDisplay() {
+    display.textContent = formatTime(remaining);
+  }
+
+  minutesInput.addEventListener('input', function() {
+    minutesOut.textContent = minutesInput.value;
+    if (!timerId) {
+      totalSeconds = parseInt(minutesInput.value, 10) * 60;
+      remaining = totalSeconds;
+      updateDisplay();
+      status.textContent = 'ready when you are';
+    }
+  });
+
+  startBtn.addEventListener('click', function() {
+    if (timerId) return;
+    if (remaining <= 0) {
+      totalSeconds = parseInt(minutesInput.value, 10) * 60;
+      remaining = totalSeconds;
+    }
+    status.textContent = 'focus mode, you\'ve got this';
+    timerId = setInterval(function() {
+      remaining -= 1;
+      if (remaining <= 0) {
+        remaining = 0;
+        updateDisplay();
+        clearInterval(timerId);
+        timerId = null;
+        status.textContent = 'time\'s up, well done';
+        return;
+      }
+      updateDisplay();
+    }, 1000);
+  });
+
+  pauseBtn.addEventListener('click', function() {
+    if (timerId) {
+      clearInterval(timerId);
+      timerId = null;
+      status.textContent = 'paused, take a breath';
+    }
+  });
+
+  resetBtn.addEventListener('click', function() {
+    if (timerId) {
+      clearInterval(timerId);
+      timerId = null;
+    }
+    totalSeconds = parseInt(minutesInput.value, 10) * 60;
+    remaining = totalSeconds;
+    updateDisplay();
+    status.textContent = 'ready when you are';
+  });
+
+  updateDisplay();
+})();
+</script>
+
+</body>
+</html>

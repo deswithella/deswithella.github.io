@@ -1,0 +1,116 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
+  width: 100%;
+}
+
+.timer-card {
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: 20px 24px;
+  text-align: center;
+}
+
+.timer-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 20px;
+  color: var(--taupe);
+  margin: 0 0 16px;
+}
+
+.timer-display {
+  font-family: var(--font-body);
+  font-size: 52px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 16px;
+  letter-spacing: 1px;
+}
+
+.timer-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.timer-controls label {
+  font-family: var(--font-body);
+  font-size: 13px;
+  color: var(--taupe);
+}
+
+.timer-controls input[type="range"] {
+  flex: 1;
+  accent-color: var(--taupe);
+}
+
+.timer-controls span {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--taupe);
+  min-width: 20px;
+}
+
+.timer-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.timer-buttons button {
+  font-family: var(--font-body);
+  border-radius: var(--radius-control);
+  padding: 8px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+#start-btn {
+  background: var(--taupe);
+  border: 1px solid var(--taupe);
+  color: var(--bg);
+}
+
+#start-btn:hover,
+#start-btn:focus-visible {
+  background: var(--taupe-dark);
+  border-color: var(--taupe-dark);
+}
+
+#pause-btn,
+#reset-btn {
+  background: var(--bg);
+  border: 1px solid var(--taupe);
+  color: var(--taupe);
+}
+
+#pause-btn:hover,
+#pause-btn:focus-visible,
+#reset-btn:hover,
+#reset-btn:focus-visible {
+  background: var(--card);
+}
+
+.timer-status {
+  font-family: var(--font-body);
+  font-size: 12px;
+  color: var(--taupe);
+  margin: 16px 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timer-buttons button {
+    transition: none;
+  }
+}
