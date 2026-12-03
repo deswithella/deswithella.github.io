@@ -6,7 +6,7 @@
 <title>Design with Ella</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <style>
   /* Landing page only */
@@ -31,7 +31,7 @@
     font-weight: 400;
     font-size: 34px;
     line-height: 1.1;
-    text-transform: uppercase;
+    text-transform: none;
     color: var(--ink);
   }
 
@@ -44,6 +44,23 @@
     font-size: 18px;
     line-height: 1.6;
     color: var(--text);
+  }
+
+  .btn-external svg {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    margin-left: 6px;
+    vertical-align: -1px;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
   }
 
   .hero .btn {
@@ -70,12 +87,7 @@
 
 <nav class="nav" aria-label="Main">
   <a class="brand" href="./" aria-label="Design with Ella home">
-    <svg viewBox="0 0 48 42" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M8 16h26v12a10 10 0 0 1-10 10h-6a10 10 0 0 1-10-10z"/>
-      <path d="M34 19h3a5 5 0 0 1 0 10h-3"/>
-      <path d="M3 40h36"/>
-      <path d="M15 2c-2 3 2 4 0 7M23 2c-2 3 2 4 0 7"/>
-    </svg>
+    <img src="assets/logo.svg" width="47" height="43" alt="" aria-hidden="true">
     <span>Design with Ella</span>
   </a>
 
@@ -85,7 +97,7 @@
     <a href="blog/">Blog</a>
   </div>
 
-  <a class="btn" href="#">Follow on Tiktok</a>
+  <a class="btn" href="https://www.tiktok.com/@deswithella" target="_blank" rel="noopener noreferrer">Follow on Tiktok</a>
 </nav>
 
 <main>
@@ -93,7 +105,7 @@
     <img src="assets/etsy-hero.png" alt="Notion habit tracking hub template shown on a laptop" width="713" height="434">
     <h2 id="store-title">Etsy Store</h2>
     <p>Discover pre-made templates designed and created by me! Check out my Tiktok</p>
-    <a class="btn" href="#">Shop now</a>
+    <a class="btn btn-external" href="http://etsy.com/shop/deswithella" target="_blank" rel="noopener noreferrer">Shop now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span class="sr-only">(opens in a new tab)</span></a>
   </section>
 
   <section class="section" id="templates" aria-labelledby="free-title">
@@ -103,7 +115,7 @@
 </main>
 
 <footer class="page-footer">
-  <p>Built by Ella &middot; free to embed, credit appreciated &nbsp;&#9825;</p>
+  <p><a href="https://www.tiktok.com/@deswithella" target="_blank" rel="noopener noreferrer">TikTok</a></p>
 </footer>
 
 </body>
