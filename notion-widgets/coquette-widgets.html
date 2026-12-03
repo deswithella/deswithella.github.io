@@ -4,18 +4,214 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Coquette Widgets | Design with Ella</title>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-MMWVVML8');</script>
+<!-- End Google Tag Manager -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+  .widget-url {
+    margin: 0 0 16px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--olive);
+    word-break: break-all;
+  }
+
+  .widget-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .copy-btn {
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--button);
+    color: var(--page);
+    border: 0;
+    border-radius: 40px;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+  }
+
+  .copy-btn:hover { opacity: 0.85; }
+
+  .copy-btn:focus-visible,
+  .open-link:focus-visible {
+    outline: 2px solid var(--olive);
+    outline-offset: 4px;
+  }
+
+  .open-link {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+</style>
 </head>
 <body>
 
-<header class="page-header">
-  <p class="eyebrow"><a href="../widgets/" style="color:inherit;text-decoration:none;">&larr; All widgets</a></p>
-  <h1>Coquette Widgets</h1>
-  <p class="lede">List coming soon. Each widget will get its own card here with a live preview link.</p>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MMWVVML8"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="../" aria-label="Design with Ella home">
+    <img src="../assets/logo.svg" width="47" height="43" alt="" aria-hidden="true">
+    <span>Design with Ella</span>
+  </a>
+
+  <div class="nav-links">
+    <a href="../#templates">Templates</a>
+    <a href="../widgets/" class="active" aria-current="page">Widgets</a>
+    <a href="../blog/">Blog</a>
+  </div>
+
+  <a class="btn" href="https://www.tiktok.com/@deswithella" target="_blank" rel="noopener noreferrer">Follow on Tiktok</a>
+</nav>
+
+<header class="page-head">
+  <h1 class="page-title">Coquette Widgets</h1>
+  <p class="page-intro">Copy a link and paste it into your Notion page to embed a widget.</p>
 </header>
+
+<main class="content">
+  <section class="grid" aria-label="Coquette widgets">
+
+    <article class="card">
+      <div class="card-tint"></div>
+      <div class="card-body">
+        <h2>Coquette Calendar</h2>
+        <p class="widget-url">https://deswithella.github.io/notion-widgets/pink-coquette/calendar.html</p>
+        <div class="widget-actions">
+          <button class="copy-btn" type="button" data-copy="https://deswithella.github.io/notion-widgets/pink-coquette/calendar.html">Copy link</button>
+          <a class="open-link" href="pink-coquette/calendar.html" target="_blank" rel="noopener">Open</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-tint"></div>
+      <div class="card-body">
+        <h2>Daily Prompt</h2>
+        <p class="widget-url">https://deswithella.github.io/notion-widgets/pink-coquette/daily-prompt.html</p>
+        <div class="widget-actions">
+          <button class="copy-btn" type="button" data-copy="https://deswithella.github.io/notion-widgets/pink-coquette/daily-prompt.html">Copy link</button>
+          <a class="open-link" href="pink-coquette/daily-prompt.html" target="_blank" rel="noopener">Open</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-tint"></div>
+      <div class="card-body">
+        <h2>Flip Clock</h2>
+        <p class="widget-url">https://deswithella.github.io/notion-widgets/pink-coquette/flip-clock.html</p>
+        <div class="widget-actions">
+          <button class="copy-btn" type="button" data-copy="https://deswithella.github.io/notion-widgets/pink-coquette/flip-clock.html">Copy link</button>
+          <a class="open-link" href="pink-coquette/flip-clock.html" target="_blank" rel="noopener">Open</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-tint"></div>
+      <div class="card-body">
+        <h2>Focus Timer</h2>
+        <p class="widget-url">https://deswithella.github.io/notion-widgets/pink-coquette/focus-timer.html</p>
+        <div class="widget-actions">
+          <button class="copy-btn" type="button" data-copy="https://deswithella.github.io/notion-widgets/pink-coquette/focus-timer.html">Copy link</button>
+          <a class="open-link" href="pink-coquette/focus-timer.html" target="_blank" rel="noopener">Open</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-tint"></div>
+      <div class="card-body">
+        <h2>Moon Tracker</h2>
+        <p class="widget-url">https://deswithella.github.io/notion-widgets/pink-coquette/moon-tracker.html</p>
+        <div class="widget-actions">
+          <button class="copy-btn" type="button" data-copy="https://deswithella.github.io/notion-widgets/pink-coquette/moon-tracker.html">Copy link</button>
+          <a class="open-link" href="pink-coquette/moon-tracker.html" target="_blank" rel="noopener">Open</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-tint"></div>
+      <div class="card-body">
+        <h2>Stickies</h2>
+        <p class="widget-url">https://deswithella.github.io/notion-widgets/pink-coquette/stickies.html</p>
+        <div class="widget-actions">
+          <button class="copy-btn" type="button" data-copy="https://deswithella.github.io/notion-widgets/pink-coquette/stickies.html">Copy link</button>
+          <a class="open-link" href="pink-coquette/stickies.html" target="_blank" rel="noopener">Open</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-tint"></div>
+      <div class="card-body">
+        <h2>Tear-Off Calendar</h2>
+        <p class="widget-url">https://deswithella.github.io/notion-widgets/pink-coquette/tear-off-calendar.html</p>
+        <div class="widget-actions">
+          <button class="copy-btn" type="button" data-copy="https://deswithella.github.io/notion-widgets/pink-coquette/tear-off-calendar.html">Copy link</button>
+          <a class="open-link" href="pink-coquette/tear-off-calendar.html" target="_blank" rel="noopener">Open</a>
+        </div>
+      </div>
+    </article>
+
+  </section>
+</main>
+
+<footer class="page-footer">
+  <p><a href="https://www.tiktok.com/@deswithella" target="_blank" rel="noopener noreferrer">TikTok</a></p>
+</footer>
+
+<script>
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    var original = btn.textContent;
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-copy');
+      var done = function () {
+        btn.textContent = 'Copied!';
+        setTimeout(function () { btn.textContent = original; }, 1800);
+      };
+      var fallback = function () {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'absolute';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) { btn.textContent = 'Copy failed'; }
+        document.body.removeChild(ta);
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else {
+        fallback();
+      }
+    });
+  });
+</script>
 
 </body>
 </html>
