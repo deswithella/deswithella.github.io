@@ -90,6 +90,12 @@ a { color: inherit; text-decoration: none; }
 
 .btn:hover { opacity: 0.9; }
 
+.nav .btn {
+  font-size: 15px;
+  padding: 9px 18px;
+  border-radius: 8px;
+}
+
 .btn:focus-visible,
 .nav-links a:focus-visible,
 .card:focus-visible {
