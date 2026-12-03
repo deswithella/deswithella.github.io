@@ -3,32 +3,98 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Notion Widgets | Design with Ella</title>
+<title>Design with Ella</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+  /* Landing page only */
+  .hero {
+    background: var(--hero);
+    padding: 64px 16px 96px;
+    text-align: center;
+  }
+
+  .hero img {
+    display: block;
+    width: 100%;
+    max-width: 730px;
+    height: auto;
+    margin: 0 auto;
+  }
+
+  .hero h2,
+  .section h2 {
+    margin: 56px 0 0;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 64px;
+    line-height: 1.1;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .hero p,
+  .section p {
+    max-width: 400px;
+    margin: 24px auto 0;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--olive);
+  }
+
+  .hero .btn { margin-top: 40px; }
+
+  .section {
+    padding: 160px 16px 240px;
+    text-align: center;
+  }
+
+  .section p { max-width: 380px; }
+
+  @media (max-width: 760px) {
+    .hero h2, .section h2 { font-size: 40px; }
+    .hero { padding-bottom: 64px; }
+    .section { padding: 96px 16px 128px; }
+  }
+</style>
 </head>
 <body>
 
-<header class="page-header">
-  <p class="eyebrow">Design with Ella</p>
-  <h1>Notion Widgets</h1>
-  <p class="lede">Free, self-hosted widgets you can embed straight into your Notion pages.</p>
-</header>
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="./" aria-label="Design with Ella home">
+    <svg viewBox="0 0 48 42" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M8 16h26v12a10 10 0 0 1-10 10h-6a10 10 0 0 1-10-10z"/>
+      <path d="M34 19h3a5 5 0 0 1 0 10h-3"/>
+      <path d="M3 40h36"/>
+      <path d="M15 2c-2 3 2 4 0 7M23 2c-2 3 2 4 0 7"/>
+    </svg>
+    <span>Design with Ella</span>
+  </a>
+
+  <div class="nav-links">
+    <a href="#templates" class="active" aria-current="page">Templates</a>
+    <a href="widgets/">Widgets</a>
+    <a href="blog/">Blog</a>
+  </div>
+
+  <a class="btn" href="#">Follow on Tiktok</a>
+</nav>
 
 <main>
-  <section class="grid" aria-label="Widget bundles">
+  <section class="hero" aria-labelledby="store-title">
+    <img src="assets/etsy-hero.png" alt="Notion habit tracking hub template shown on a laptop" width="713" height="434">
+    <h2 id="store-title">Etsy Store</h2>
+    <p>Discover pre-made templates designed and created by me! Check out my Tiktok</p>
+    <a class="btn" href="#">Shop now</a>
+  </section>
 
-    <a class="card" href="coquette-widgets.html">
-      <div class="card-tint"></div>
-      <div class="card-body">
-        <h2>Coquette Widgets</h2>
-        <p>Blush and burgundy widget set, clocks, trackers and journal cards in the Coquette theme.</p>
-        <span class="card-link">View widgets &rarr;</span>
-      </div>
-    </a>
-
+  <section class="section" id="templates" aria-labelledby="free-title">
+    <h2 id="free-title">Free Templates</h2>
+    <p>Check out my TikTok to see how to setup these free templates.</p>
   </section>
 </main>
 
