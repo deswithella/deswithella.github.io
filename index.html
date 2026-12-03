@@ -6,7 +6,7 @@
 <title>Design with Ella</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <style>
   /* Landing page only */
@@ -27,8 +27,8 @@
   .hero h2,
   .section h2 {
     margin: 56px 0 0;
-    font-family: 'Playfair Display', serif;
-    font-weight: 900;
+    font-family: var(--serif);
+    font-weight: 400;
     font-size: 34px;
     line-height: 1.1;
     text-transform: uppercase;
@@ -39,14 +39,19 @@
   .section p {
     max-width: 400px;
     margin: 24px auto 0;
-    font-family: 'Playfair Display', serif;
-    font-weight: 700;
+    font-family: var(--sans);
+    font-weight: 400;
     font-size: 18px;
-    line-height: 1.5;
-    color: var(--olive);
+    line-height: 1.6;
+    color: var(--text);
   }
 
-  .hero .btn { margin-top: 40px; }
+  .hero .btn {
+    margin-top: 32px;
+    font-size: 15px;
+    padding: 9px 18px;
+    border-radius: 8px;
+  }
 
   .section {
     padding: 160px 16px 240px;
