@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Days to Go</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="countdown.css">
+</head>
+<body>
+
+<div class="cd-wrap">
+
+  <header class="cd-hero">
+    <h1 class="cd-headline">
+      <span id="cd-days-num">--</span>
+      <span id="cd-days-label">days to go</span>
+    </h1>
+
+    <p class="cd-sub" id="cd-sub">Tap an open day to see what it holds.</p>
+
+    <div class="cd-deco" aria-hidden="true">
+      <!-- little bauble, star, tree, bow -->
+      <svg viewBox="0 0 24 24" fill="none" stroke="#8E2F2F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="6.5"/><path d="M12 7.5V4"/><path d="M10 4h4"/><path d="M9.5 11.5c.8-1 1.7-1.5 2.5-1.5"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#C2473F" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3l2.4 5.6 6 .5-4.6 4 1.4 5.9L12 16.2 6.8 19l1.4-5.9-4.6-4 6-.5z"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#8E2F2F" stroke-width="1.5" stroke-linejoin="round"><path d="M12 2.5L6 13h3.5L5 20.5h14L15.5 13H19z"/><path d="M12 20.5v2"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#C2473F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8c-2.5-3.5-7-3-7 .5S9.5 10 12 8z"/><path d="M12 8c2.5-3.5 7-3 7 .5S14.5 10 12 8z"/><path d="M12 8v12"/></svg>
+    </div>
+  </header>
+
+</div>
+
+<script>
+  // Countdown to 25 December. Rolls over to next year after the 25th.
+  // Preview any date with ?today=2026-12-20 at the end of the URL.
+  function getToday() {
+    var params = new URLSearchParams(window.location.search);
+    var forced = params.get('today');
+    var d = forced ? new Date(forced + 'T00:00:00') : new Date();
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  }
+
+  (function () {
+    var today = getToday();
+    var year = today.getFullYear();
+    if (today > new Date(year, 11, 25)) year += 1;
+    var christmas = new Date(year, 11, 25);
+    var daysLeft = Math.round((christmas - today) / 86400000);
+
+    var numEl = document.getElementById('cd-days-num');
+    var labelEl = document.getElementById('cd-days-label');
+    var subEl = document.getElementById('cd-sub');
+
+    if (daysLeft === 0) {
+      numEl.textContent = '\uD83C\uDF84';
+      labelEl.textContent = 'It\u2019s Christmas Day!';
+      subEl.textContent = 'Merry Christmas. Enjoy every bit of it.';
+    } else {
+      numEl.textContent = daysLeft;
+      labelEl.textContent = daysLeft === 1 ? 'day to go' : 'days to go';
+      subEl.textContent = 'Until Christmas Day, 25 December.';
+    }
+  })();
+</script>
+
+</body>
+</html>

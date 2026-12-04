@@ -1,0 +1,329 @@
+/* Christmas Countdown — matches the Notion "Christmas Planner" page
+   Palette sampled from the screenshot: cream banner, brick-red dates,
+   burgundy line art, soft grey table header, warm near-black text. */
+
+:root {
+  --paper: #FFFFFF;        /* page background, same as the Notion page */
+  --cream: #FBF3EC;       /* banner / hero tone */
+  --header: #F7F6F3;      /* table header grey */
+  --line: #E9E8E4;        /* grid lines */
+  --ink: #2F2A28;         /* body text */
+  --muted: #9A9590;       /* locked / secondary text */
+  --brick: #C2473F;       /* date numbers, primary accent */
+  --brick-soft: #F6DCD8;  /* soft accent fill */
+  --burgundy: #8E2F2F;    /* line-art tone, headings detail */
+  --gold: #E6B66A;        /* tiny sparkle */
+
+  --font: 'Lora', Georgia, serif;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+}
+
+.cd-wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 20px 16px 28px;
+}
+
+/* ---------- Hero, like the banner on the Notion page ---------- */
+.cd-hero {
+  position: relative;
+  background: var(--cream);
+  border-radius: var(--radius);
+  padding: 22px 24px 20px;
+  text-align: center;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+
+.cd-hero::before,
+.cd-hero::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  height: 10px;
+  background-image: radial-gradient(circle, var(--burgundy) 1.2px, transparent 1.6px);
+  background-size: 18px 10px;
+  opacity: 0.35;
+}
+.cd-hero::before { top: 0; }
+.cd-hero::after { bottom: 0; }
+
+.cd-kicker {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+.cd-title {
+  font-size: 34px;
+  line-height: 40px;
+  font-weight: 700;
+  margin: 0;
+  color: var(--ink);
+}
+
+/* Big headline: "X days to go" */
+.cd-headline {
+  margin: 0;
+  font-size: 56px;
+  line-height: 1.05;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+#cd-days-num {
+  color: var(--brick);
+}
+
+.cd-days {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 18px;
+}
+
+.cd-days-num {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--brick);
+  line-height: 1;
+}
+
+.cd-days-label {
+  font-size: 14px;
+  color: var(--ink);
+}
+
+.cd-sub {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 10px 0 0;
+}
+
+.cd-deco {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+.cd-deco svg { width: 18px; height: 18px; }
+
+/* ---------- Calendar grid, styled like the Notion table ---------- */
+.cd-grid-card {
+  margin-top: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.cd-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.cd-head {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background: var(--header);
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  padding: 8px 0;
+  text-align: center;
+  font-weight: 600;
+}
+
+.cd-tile {
+  position: relative;
+  border: none;
+  background: var(--paper);
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  padding: 10px 12px 12px;
+  min-height: 92px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.cd-tile:nth-child(7n) { border-right: none; }
+
+/* Days after the 25th (and leading blanks): shown like the Notion table, not clickable */
+.cd-cell {
+  min-height: 92px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 12px;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 600;
+  background: var(--paper);
+}
+.cd-cell:nth-child(7n) { border-right: none; }
+.cd-cell.is-blank { background: #FCFBFA; }
+
+.cd-head > div { border-right: none; }
+
+.cd-tile:hover:not(:disabled) { background: var(--cream); }
+.cd-tile:active:not(:disabled) { transform: scale(0.98); }
+
+.cd-tile:focus-visible {
+  outline: 2px solid var(--brick);
+  outline-offset: -2px;
+}
+
+.cd-num {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--brick);
+  line-height: 1;
+}
+
+.cd-icon {
+  align-self: flex-end;
+  width: 22px;
+  height: 22px;
+  opacity: 0.9;
+}
+
+/* Opened days (in the past) */
+.cd-tile.is-open .cd-num { color: var(--brick); }
+
+/* Today: soft fill + pulsing ornament */
+.cd-tile.is-today {
+  background: var(--brick-soft);
+}
+.cd-tile.is-today .cd-icon {
+  animation: cd-bob 2.4s ease-in-out infinite;
+}
+
+/* Locked (future) days */
+.cd-tile.is-locked {
+  cursor: not-allowed;
+  background: #FCFBFA;
+}
+.cd-tile.is-locked .cd-num {
+  color: var(--muted);
+  font-weight: 600;
+}
+.cd-tile.is-locked .cd-icon {
+  opacity: 0.35;
+  filter: grayscale(1);
+}
+
+/* Tiles that already opened get a little ribbon on the corner */
+.cd-tile.is-open::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+/* ---------- Message card, shown after opening a day ---------- */
+.cd-message {
+  margin-top: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  background: var(--cream);
+  min-height: 84px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+
+.cd-message-day {
+  flex: 0 0 auto;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--brick);
+}
+
+.cd-message-text {
+  font-size: 16px;
+  line-height: 24px;
+  margin: 0;
+}
+
+.cd-message-title {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+  font-weight: 600;
+  margin: 0 0 2px;
+}
+
+.cd-empty {
+  color: var(--muted);
+  font-size: 15px;
+  margin: 0;
+}
+
+/* Reveal animation */
+.cd-message.pop .cd-message-text,
+.cd-message.pop .cd-message-day {
+  animation: cd-pop 0.35s ease both;
+}
+
+@keyframes cd-pop {
+  from { opacity: 0; transform: translateY(6px) scale(0.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes cd-bob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-3px) rotate(-6deg); }
+}
+
+/* Small screens: tighten up */
+@media (max-width: 520px) {
+  .cd-headline { font-size: 40px; }
+  .cd-tile, .cd-cell { min-height: 70px; padding: 6px 6px 8px; }
+  .cd-num { font-size: 13px; }
+  .cd-icon { width: 18px; height: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cd-tile.is-today .cd-icon,
+  .cd-message.pop .cd-message-text,
+  .cd-message.pop .cd-message-day { animation: none; }
+}

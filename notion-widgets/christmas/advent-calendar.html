@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advent Calendar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="countdown.css">
+</head>
+<body>
+
+<div class="cd-wrap">
+
+  <section class="cd-grid-card" aria-label="December calendar">
+    <div class="cd-grid" id="cd-grid">
+      <div class="cd-head" aria-hidden="true">
+        <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+      </div>
+      <!-- day tiles are generated below -->
+    </div>
+  </section>
+
+  <section class="cd-message" id="cd-message" aria-live="polite">
+    <div class="cd-message-day" id="cd-message-day">--</div>
+    <div>
+      <p class="cd-message-title" id="cd-message-title">Today</p>
+      <p class="cd-message-text" id="cd-message-text">Nothing opened yet.</p>
+    </div>
+  </section>
+
+</div>
+
+  <section class="cd-message" id="cd-message" aria-live="polite">
+    <div class="cd-message-day" id="cd-message-day">--</div>
+    <div>
+      <p class="cd-message-title" id="cd-message-title">Today</p>
+      <p class="cd-message-text" id="cd-message-text">Nothing opened yet.</p>
+    </div>
+  </section>
+
+</div>
+
+</div>
+
+<script>
+  /*
+    Christmas Countdown
+    - Counts down to 25 December. After the 25th it rolls over to next year.
+    - Days 1–25 open as the date passes. Tap an open day to read its note.
+    - Preview any date with ?today=2026-12-20 at the end of the URL.
+    - Edit the `messages` array to change the notes (index 0 = 1 December).
+  */
+
+  var messages = [
+    'Make a festive playlist.',                 // 1
+    'Take a deep breath. Cosy socks on.',       // 2
+    'Hot chocolate and a Christmas film.',      // 3
+    'Light the first candle and make a wish.',  // 4
+    'Put up and decorate the tree.',            // 5
+    'Write your Christmas list.',               // 6
+    'Wrap one small present, just for fun.',    // 7
+    'Write Christmas cards.',                   // 8
+    'Bake something sweet and share it.',       // 9
+    'Wear a Christmas jumper.',                 // 10
+    'Cosy film night.',                         // 11
+    'Visit a Christmas market.',                // 12
+    'Bake gingerbread.',                        // 13
+    'Send a little thank-you note.',            // 14
+    'Light a festive candle and read.',         // 15
+    'Make a batch of mulled cider.',            // 16
+    'Go and see the Christmas lights.',         // 17
+    'Have a slow, sparkly morning.',            // 18
+    'Go ice skating.',                          // 19
+    'Call someone you miss.',                   // 20
+    'Make a hot drink and do nothing at all.',  // 21
+    'Take a festive walk with a friend.',       // 22
+    'Set out the mince pies and the milk.',     // 23
+    'Almost there. Rest and relax.',            // 24
+    'Merry Christmas!'                          // 25
+  ];
+
+  // Little icons that rotate across the days
+  var icons = [
+    // bauble
+    '<svg class="cd-icon" viewBox="0 0 24 24" fill="none" stroke="#8E2F2F" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="14" r="6.5"/><path d="M12 7.5V4"/><path d="M10 4h4"/></svg>',
+    // star
+    '<svg class="cd-icon" viewBox="0 0 24 24" fill="none" stroke="#C2473F" stroke-width="1.5" stroke-linejoin="round"><path d="M12 3l2.4 5.6 6 .5-4.6 4 1.4 5.9L12 16.2 6.8 19l1.4-5.9-4.6-4 6-.5z"/></svg>',
+    // tree
+    '<svg class="cd-icon" viewBox="0 0 24 24" fill="none" stroke="#8E2F2F" stroke-width="1.5" stroke-linejoin="round"><path d="M12 2.5L6 13h3.5L5 20.5h14L15.5 13H19z"/></svg>',
+    // bow
+    '<svg class="cd-icon" viewBox="0 0 24 24" fill="none" stroke="#C2473F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8c-2.5-3.5-7-3-7 .5S9.5 10 12 8z"/><path d="M12 8c2.5-3.5 7-3 7 .5S14.5 10 12 8z"/><path d="M12 8v12"/></svg>'
+  ];
+
+
+  function getToday() {
+    var params = new URLSearchParams(window.location.search);
+    var forced = params.get('today');
+    var d = forced ? new Date(forced + 'T00:00:00') : new Date();
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  }
+
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+
+  function showMessage(day, state) {
+    var box = document.getElementById('cd-message');
+    var dayEl = document.getElementById('cd-message-day');
+    var title = document.getElementById('cd-message-title');
+    var text = document.getElementById('cd-message-text');
+
+    dayEl.textContent = day;
+    title.textContent = 'December ' + day;
+
+    if (state === 'locked') {
+      text.textContent = 'Patience, this one opens on December ' + day + '.';
+    } else {
+      text.textContent = messages[day - 1];
+    }
+
+    box.classList.remove('pop');
+    void box.offsetWidth; // restart animation
+    box.classList.add('pop');
+  }
+
+  function build() {
+    var today = getToday();
+    var year = today.getFullYear();
+    if (today > new Date(year, 11, 25)) year += 1;
+
+    // Calendar for December of the countdown year
+    var grid = document.getElementById('cd-grid');
+    var firstWeekday = new Date(year, 11, 1).getDay(); // 0 = Sun
+
+    // leading blanks
+    for (var b = 0; b < firstWeekday; b++) {
+      var blank = document.createElement('div');
+      blank.className = 'cd-cell is-blank';
+      grid.appendChild(blank);
+    }
+
+    var todayDay = null;
+    var lastOpenDay = null;
+
+    for (var d = 1; d <= 31; d++) {
+      var date = new Date(year, 11, d);
+
+      // 26–31: shown for context, not part of the countdown
+      if (d > 25) {
+        var cell = document.createElement('div');
+        cell.className = 'cd-cell';
+        cell.textContent = d;
+        grid.appendChild(cell);
+        continue;
+      }
+
+      var state;
+      if (date < today) state = 'open';
+      else if (date.getTime() === today.getTime()) state = 'today';
+      else state = 'locked';
+
+      var tile = document.createElement('button');
+      tile.type = 'button';
+      tile.className = 'cd-tile is-' + state;
+      tile.setAttribute('data-day', d);
+      tile.setAttribute('data-state', state);
+      tile.setAttribute('aria-label', 'December ' + d + (state === 'locked' ? ', locked' : ''));
+
+      var num = document.createElement('span');
+      num.className = 'cd-num';
+      num.textContent = d;
+      tile.appendChild(num);
+
+      tile.insertAdjacentHTML('beforeend', icons[(d - 1) % icons.length]);
+
+      if (state === 'today') todayDay = d;
+      if (state === 'open') lastOpenDay = d;
+
+      tile.addEventListener('click', function (e) {
+        var btn = e.currentTarget;
+        var day = parseInt(btn.getAttribute('data-day'), 10);
+        var st = btn.getAttribute('data-state');
+        selected = day;
+        showMessage(day, st);
+        if (st === 'locked') {
+          btn.animate([
+            { transform: 'translateX(0)' },
+            { transform: 'translateX(-4px)' },
+            { transform: 'translateX(4px)' },
+            { transform: 'translateX(0)' }
+          ], { duration: 260 });
+        }
+      });
+
+      grid.appendChild(tile);
+    }
+
+    // Fill the message panel with today's note if we're in the window
+    if (todayDay !== null) {
+      showMessage(todayDay, 'today');
+    } else if (lastOpenDay !== null) {
+      showMessage(lastOpenDay, 'open');
+    } else {
+      var md = document.getElementById('cd-message-day');
+      md.textContent = '❆';
+      document.getElementById('cd-message-title').textContent = 'Coming soon';
+      document.getElementById('cd-message-text').textContent = 'Your first day opens on 1 December.';
+    }
+  }
+
+  build();
+</script>
+
+</body>
+</html>
