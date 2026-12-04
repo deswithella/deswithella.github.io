@@ -78,6 +78,40 @@
 
   .section p { max-width: 380px; }
 
+  /* Free templates grid (same card style as the widgets page) */
+  .template-grid {
+    max-width: 1040px;
+    margin: 56px auto 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 380px));
+    justify-content: center;
+    gap: 24px;
+    text-align: left;
+  }
+
+  .template-thumb img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .template-card h3 {
+    margin: 0 0 12px;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 26px;
+    color: var(--ink);
+  }
+
+  .template-card .card-body p {
+    max-width: none;
+    margin: 0 0 20px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text);
+  }
+
   @media (max-width: 760px) {
     .hero { padding-bottom: 64px; }
     .section { padding: 96px 16px 128px; }
@@ -126,6 +160,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <section class="section" id="templates" aria-labelledby="free-title">
     <h2 id="free-title">Free Templates</h2>
     <p>Check out my TikTok to see how to setup these free templates.</p>
+
+    <div class="template-grid">
+      <a class="card template-card" href="https://fluorescent-emery-1a9.notion.site/Christmas-Planner-42c0261c559480158a58c790979e7103" target="_blank" rel="noopener noreferrer" data-track="template_christmas_planner">
+        <div class="template-thumb"><img src="assets/christmas-planner.png" alt="Christmas Planner Notion template showing a December calendar, a days-to-go countdown and a Christmas list" loading="lazy"></div>
+        <div class="card-body">
+          <h3>Christmas Planner</h3>
+          <p>A free Notion Christmas planner with a December calendar, a days-to-go countdown, a Christmas list and a gift shopping table.</p>
+          <span class="card-link">Get the free template &rarr;</span>
+        </div>
+      </a>
+    </div>
   </section>
 </main>
 
