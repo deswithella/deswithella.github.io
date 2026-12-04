@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/svg+xml" href="../assets/logo.svg">
-<title>Coquette Widgets | Design with Ella</title>
+<title>Notion widgets | Pink coquette | Design with Ella</title>
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -14,53 +14,294 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <!-- End Google Tag Manager -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../site.css">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&display=swap" rel="stylesheet">
 <style>
-  .widget-url {
-    margin: 0 0 16px;
-    font-size: 13px;
-    line-height: 1.4;
-    color: var(--olive);
-    word-break: break-all;
+  :root {
+    --bg: #F3EEE6;
+    --card: #FFFFFF;
+    --border: #E4DBCF;
+    --preview: #FFFFFF;
+    --rule: #DDD2C4;
+    --ink: #2B2622;
+    --muted: #6B6157;
+    --button: #C5937A;
+    --button-hover: #B07F66;
+    --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+    --sans: 'Newsreader', Georgia, 'Times New Roman', serif;
   }
 
-  .widget-actions {
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 72px 32px 96px;
+  }
+
+  /* Site nav */
+  .site-nav {
+    background: #FFFFFF;
+    width: 100%;
+    margin: 0;
+    padding: 24px max(32px, calc((100% - 1200px) / 2 + 32px));
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .brand {
     display: flex;
     align-items: center;
     gap: 12px;
-    flex-wrap: wrap;
+    font-family: var(--serif);
+    font-size: 22px;
+    color: var(--ink);
+    text-decoration: none;
+    white-space: nowrap;
   }
 
-  .copy-btn {
-    font: inherit;
-    font-size: 13px;
+  .brand img { width: 47px; height: 43px; }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    font-size: 15px;
     font-weight: 500;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    background: var(--button);
-    color: var(--page);
-    border: 0;
-    border-radius: 40px;
-    padding: 10px 20px;
-    cursor: pointer;
-    transition: opacity 0.2s ease;
   }
 
-  .copy-btn:hover { opacity: 0.85; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+  }
 
-  .copy-btn:focus-visible,
-  .open-link:focus-visible {
-    outline: 2px solid var(--olive);
+  .nav-links a.active,
+  .nav-links a:hover { color: var(--ink); }
+
+  .nav-cta {
+    background: var(--button);
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 12px 20px;
+    border-radius: 10px;
+    transition: background-color 0.2s ease;
+  }
+
+  .nav-cta:hover { background: var(--button-hover); }
+
+  .brand:focus-visible,
+  .nav-links a:focus-visible,
+  .nav-cta:focus-visible {
+    outline: 2px solid var(--button);
     outline-offset: 4px;
   }
 
-  .open-link {
-    font-size: 14px;
+  @media (max-width: 600px) {
+    .site-nav { flex-wrap: wrap; justify-content: center; padding: 20px 16px; }
+    .nav-links { gap: 24px; }
+  }
+
+  /* Header */
+  .page-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px 48px;
+    flex-wrap: wrap;
+    padding-bottom: 32px;
+    margin-bottom: 48px;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .eyebrow {
+    margin: 0 0 12px;
+    font-size: 12px;
     font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 48px;
+    line-height: 1.15;
     color: var(--ink);
-    text-decoration: underline;
-    text-underline-offset: 4px;
+  }
+
+  .back-btn {
+    display: inline-block;
+    margin: 0 0 20px;
+    padding: 8px 16px;
+    border: 1px solid var(--button);
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--button);
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .back-btn:hover {
+    background: var(--button);
+    color: #FFFFFF;
+  }
+
+  .back-btn:focus-visible {
+    outline: 2px solid var(--button);
+    outline-offset: 3px;
+  }
+
+  .header-note {
+    margin: 12px 0 0;
+    max-width: 480px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  /* Grid */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(340px, 100%), 1fr));
+    gap: 28px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .preview {
+    position: relative;
+    height: 200px;
+    background: var(--preview);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .preview iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1000px;
+    height: 1000px;
+    border: 0;
+    transform-origin: 0 0;
+    pointer-events: none;
+  }
+
+  .card-name {
+    margin: 18px 4px 14px;
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+
+  .card-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+  }
+
+  .link-box {
+    flex: 1;
+    min-width: 0;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    padding: 0 10px;
+    background: var(--bg);
+    border-radius: 10px;
+    font-size: 13px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .btn {
+    height: 32px;
+    border: 0;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    color: #FFFFFF;
+    background: var(--button);
+    padding: 0 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
+  }
+
+  .btn:hover { background: var(--button-hover); }
+
+  .icon-btn {
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--button);
+    border-radius: 10px;
+    color: var(--button);
+    background: transparent;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .icon-btn:hover {
+    background: var(--button);
+    color: #FFFFFF;
+  }
+
+  .icon-btn svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .btn:focus-visible,
+  .icon-btn:focus-visible {
+    outline: 2px solid var(--button);
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 600px) {
+    .wrap { padding: 48px 16px 72px; }
+    h1 { font-size: 36px; }
+    .header-note { max-width: none; }
+    .card { padding: 12px; }
+    .link-box { font-size: 11px; padding: 0 8px; }
+    .btn { padding: 0 12px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn, .icon-btn { transition: none; }
   }
 </style>
 </head>
@@ -71,7 +312,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
-<nav class="nav" aria-label="Main">
+<nav class="site-nav" aria-label="Main">
   <a class="brand" href="../" aria-label="Design with Ella home">
     <img src="../assets/logo.svg" width="47" height="43" alt="" aria-hidden="true">
     <span>Design with Ella</span>
@@ -80,119 +321,177 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="nav-links">
     <a href="../">Templates</a>
     <a href="../widgets/" class="active" aria-current="page">Widgets</a>
-    <a href="../blog/">Blog</a>
   </div>
 
-  <a class="btn" href="https://www.tiktok.com/@deswithella" target="_blank" rel="noopener noreferrer">Follow on Tiktok</a>
+  <a class="nav-cta" href="https://www.tiktok.com/@deswithella" target="_blank" rel="noopener noreferrer">Follow on Tiktok</a>
 </nav>
 
-<header class="page-head">
-  <h1 class="page-title">Coquette Widgets</h1>
-  <p class="page-intro">Copy a link and paste it into your Notion page to embed a widget.</p>
-</header>
+<main class="wrap">
 
-<main class="content">
-  <section class="grid" aria-label="Coquette widgets">
+  <header class="page-header">
+    <div>
+      <a class="back-btn" href="../widgets/">&larr; Back to widgets</a>
+      <h1>Pink Coquette Widgets</h1>
+      <p class="header-note">Copy a link, then paste it into Notion and choose Create embed.</p>
+    </div>
+  </header>
+
+  <section class="grid" aria-label="Pink coquette widgets">
 
     <article class="card">
-      <div class="card-tint"></div>
-      <div class="card-body">
-        <h2>Coquette Calendar</h2>
-        <p class="widget-url">https://deswithella.github.io/notion-widgets/pink-coquette/calendar.html</p>
-        <div class="widget-actions">
-          <button class="copy-btn" type="button" data-copy="https://deswithella.github.io/notion-widgets/pink-coquette/calendar.html">Copy link</button>
-          <a class="open-link" href="pink-coquette/calendar.html" target="_blank" rel="noopener">Open</a>
-        </div>
+      <div class="preview"><iframe data-h="783" src="pink-coquette/calendar.html" title="Coquette calendar preview" loading="lazy" tabindex="-1"></iframe></div>
+      <h2 class="card-name">Coquette calendar</h2>
+      <div class="card-row">
+        <span class="link-box">…/calendar.html</span>
+        <button class="btn" type="button" data-copy="https://deswithella.github.io/notion-widgets/pink-coquette/calendar.html">Copy link</button>
+        <a class="icon-btn" href="pink-coquette/calendar.html" target="_blank" rel="noopener" aria-label="Open coquette calendar in a new tab">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+        </a>
       </div>
     </article>
 
     <article class="card">
-      <div class="card-tint"></div>
-      <div class="card-body">
-        <h2>Daily Prompt</h2>
-        <p class="widget-url">https://deswithella.github.io/notion-widgets/pink-coquette/daily-prompt.html</p>
-        <div class="widget-actions">
-          <button class="copy-btn" type="button" data-copy="https://deswithella.github.io/notion-widgets/pink-coquette/daily-prompt.html">Copy link</button>
-          <a class="open-link" href="pink-coquette/daily-prompt.html" target="_blank" rel="noopener">Open</a>
-        </div>
+      <div class="preview"><iframe data-h="177" src="pink-coquette/daily-prompt.html" title="Daily prompt preview" loading="lazy" tabindex="-1"></iframe></div>
+      <h2 class="card-name">Daily prompt</h2>
+      <div class="card-row">
+        <span class="link-box">…/daily-prompt.html</span>
+        <button class="btn" type="button" data-copy="https://deswithella.github.io/notion-widgets/pink-coquette/daily-prompt.html">Copy link</button>
+        <a class="icon-btn" href="pink-coquette/daily-prompt.html" target="_blank" rel="noopener" aria-label="Open daily prompt in a new tab">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+        </a>
       </div>
     </article>
 
     <article class="card">
-      <div class="card-tint"></div>
-      <div class="card-body">
-        <h2>Flip Clock</h2>
-        <p class="widget-url">https://deswithella.github.io/notion-widgets/pink-coquette/flip-clock.html</p>
-        <div class="widget-actions">
-          <button class="copy-btn" type="button" data-copy="https://deswithella.github.io/notion-widgets/pink-coquette/flip-clock.html">Copy link</button>
-          <a class="open-link" href="pink-coquette/flip-clock.html" target="_blank" rel="noopener">Open</a>
-        </div>
+      <div class="preview"><iframe data-h="128" src="pink-coquette/flip-clock.html" title="Flip clock preview" loading="lazy" tabindex="-1"></iframe></div>
+      <h2 class="card-name">Flip clock</h2>
+      <div class="card-row">
+        <span class="link-box">…/flip-clock.html</span>
+        <button class="btn" type="button" data-copy="https://deswithella.github.io/notion-widgets/pink-coquette/flip-clock.html">Copy link</button>
+        <a class="icon-btn" href="pink-coquette/flip-clock.html" target="_blank" rel="noopener" aria-label="Open flip clock in a new tab">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+        </a>
       </div>
     </article>
 
     <article class="card">
-      <div class="card-tint"></div>
-      <div class="card-body">
-        <h2>Focus Timer</h2>
-        <p class="widget-url">https://deswithella.github.io/notion-widgets/pink-coquette/focus-timer.html</p>
-        <div class="widget-actions">
-          <button class="copy-btn" type="button" data-copy="https://deswithella.github.io/notion-widgets/pink-coquette/focus-timer.html">Copy link</button>
-          <a class="open-link" href="pink-coquette/focus-timer.html" target="_blank" rel="noopener">Open</a>
-        </div>
+      <div class="preview"><iframe data-h="280" src="pink-coquette/focus-timer.html" title="Focus timer preview" loading="lazy" tabindex="-1"></iframe></div>
+      <h2 class="card-name">Focus timer</h2>
+      <div class="card-row">
+        <span class="link-box">…/focus-timer.html</span>
+        <button class="btn" type="button" data-copy="https://deswithella.github.io/notion-widgets/pink-coquette/focus-timer.html">Copy link</button>
+        <a class="icon-btn" href="pink-coquette/focus-timer.html" target="_blank" rel="noopener" aria-label="Open focus timer in a new tab">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+        </a>
       </div>
     </article>
 
     <article class="card">
-      <div class="card-tint"></div>
-      <div class="card-body">
-        <h2>Moon Tracker</h2>
-        <p class="widget-url">https://deswithella.github.io/notion-widgets/pink-coquette/moon-tracker.html</p>
-        <div class="widget-actions">
-          <button class="copy-btn" type="button" data-copy="https://deswithella.github.io/notion-widgets/pink-coquette/moon-tracker.html">Copy link</button>
-          <a class="open-link" href="pink-coquette/moon-tracker.html" target="_blank" rel="noopener">Open</a>
-        </div>
+      <div class="preview"><iframe data-h="159" src="pink-coquette/moon-tracker.html" title="Moon tracker preview" loading="lazy" tabindex="-1"></iframe></div>
+      <h2 class="card-name">Moon tracker</h2>
+      <div class="card-row">
+        <span class="link-box">…/moon-tracker.html</span>
+        <button class="btn" type="button" data-copy="https://deswithella.github.io/notion-widgets/pink-coquette/moon-tracker.html">Copy link</button>
+        <a class="icon-btn" href="pink-coquette/moon-tracker.html" target="_blank" rel="noopener" aria-label="Open moon tracker in a new tab">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+        </a>
       </div>
     </article>
 
     <article class="card">
-      <div class="card-tint"></div>
-      <div class="card-body">
-        <h2>Stickies</h2>
-        <p class="widget-url">https://deswithella.github.io/notion-widgets/pink-coquette/stickies.html</p>
-        <div class="widget-actions">
-          <button class="copy-btn" type="button" data-copy="https://deswithella.github.io/notion-widgets/pink-coquette/stickies.html">Copy link</button>
-          <a class="open-link" href="pink-coquette/stickies.html" target="_blank" rel="noopener">Open</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="card">
-      <div class="card-tint"></div>
-      <div class="card-body">
-        <h2>Tear-Off Calendar</h2>
-        <p class="widget-url">https://deswithella.github.io/notion-widgets/pink-coquette/tear-off-calendar.html</p>
-        <div class="widget-actions">
-          <button class="copy-btn" type="button" data-copy="https://deswithella.github.io/notion-widgets/pink-coquette/tear-off-calendar.html">Copy link</button>
-          <a class="open-link" href="pink-coquette/tear-off-calendar.html" target="_blank" rel="noopener">Open</a>
-        </div>
+      <div class="preview"><iframe data-h="216" src="pink-coquette/stickies.html" title="Stickies preview" loading="lazy" tabindex="-1"></iframe></div>
+      <h2 class="card-name">Stickies</h2>
+      <div class="card-row">
+        <span class="link-box">…/stickies.html</span>
+        <button class="btn" type="button" data-copy="https://deswithella.github.io/notion-widgets/pink-coquette/stickies.html">Copy link</button>
+        <a class="icon-btn" href="pink-coquette/stickies.html" target="_blank" rel="noopener" aria-label="Open stickies in a new tab">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+        </a>
       </div>
     </article>
 
   </section>
+
 </main>
 
-<footer class="page-footer">
-  <p><a href="https://www.tiktok.com/@deswithella" target="_blank" rel="noopener noreferrer">TikTok</a></p>
-</footer>
-
 <script>
+  // Scale each 1000×1000 preview so the whole widget fits its box.
+  (function () {
+    var previews = document.querySelectorAll('.preview');
+    var BASE = 1000;
+
+    // Bounding box of the widget's visible content inside its iframe.
+    function contentBox(doc) {
+      var left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
+      var vw = doc.documentElement.clientWidth;
+      var vh = doc.documentElement.clientHeight;
+      var nodes = doc.body.querySelectorAll('*');
+      for (var i = 0; i < nodes.length; i++) {
+        var el = nodes[i];
+        if (/^(SCRIPT|STYLE|LINK|META|NOSCRIPT)$/.test(el.tagName)) continue;
+        var r = el.getBoundingClientRect();
+        if (r.width < 1 || r.height < 1) continue;
+        if (r.width >= vw - 1 && r.height >= vh - 1) continue; // skip full-page wrappers
+        left = Math.min(left, r.left);
+        top = Math.min(top, r.top);
+        right = Math.max(right, r.right);
+        bottom = Math.max(bottom, r.bottom);
+      }
+      if (left === Infinity) return null;
+      return { x: left, y: top, w: right - left, h: bottom - top };
+    }
+
+    function fit(preview) {
+      var frame = preview.querySelector('iframe');
+      var w = preview.clientWidth;
+      var h = preview.clientHeight;
+      var box = null;
+      try {
+        var doc = frame.contentDocument;
+        if (doc && doc.body) box = contentBox(doc);
+      } catch (e) {
+        box = null; // cross-origin (e.g. opened from disk): use measured heights
+      }
+      if (!box && frame.dataset.h) {
+        box = { x: 0, y: 0, w: BASE, h: parseFloat(frame.dataset.h) };
+      }
+
+      var s, tx, ty;
+      if (box) {
+        s = Math.min(w / box.w, h / box.h, 1) * 0.92;
+        tx = w / 2 - (box.x + box.w / 2) * s;
+        ty = h / 2 - (box.y + box.h / 2) * s;
+      } else {
+        s = Math.min(w / BASE, h / BASE);
+        tx = (w - BASE * s) / 2;
+        ty = (h - BASE * s) / 2;
+      }
+      frame.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + s + ')';
+    }
+
+    function fitAll() { previews.forEach(fit); }
+
+    previews.forEach(function (p) {
+      p.querySelector('iframe').addEventListener('load', fitAll);
+    });
+
+    if ('ResizeObserver' in window) {
+      var ro = new ResizeObserver(fitAll);
+      previews.forEach(function (p) { ro.observe(p); });
+    } else {
+      window.addEventListener('resize', fitAll);
+    }
+    fitAll();
+  })();
+
+  // Copy buttons: copy the full URL, then show "Copied" for 1.6s.
   document.querySelectorAll('[data-copy]').forEach(function (btn) {
     var original = btn.textContent;
     btn.addEventListener('click', function () {
       var text = btn.getAttribute('data-copy');
       var done = function () {
-        btn.textContent = 'Copied!';
-        setTimeout(function () { btn.textContent = original; }, 1800);
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = original; }, 1600);
       };
       var fallback = function () {
         var ta = document.createElement('textarea');
