@@ -421,7 +421,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
 
 <nav class="nav" aria-label="Main">
-  <a class="brand" href="../" aria-label="Design with Ella home">
+  <a class="brand" data-track="logo" href="../" aria-label="Design with Ella home">
     <img src="../assets/logo.svg" width="47" height="43" alt="" aria-hidden="true">
     <span class="brand-text">Design with Ella</span>
   </a>
@@ -431,10 +431,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </button>
   <div class="nav-menu" id="nav-menu">
   <div class="nav-links">
-    <a href="../">Templates</a>
-    <a href="../widgets/" class="active" aria-current="page">Widgets</a>
+    <a href="../" data-track="nav_templates">Templates</a>
+    <a href="../widgets/" class="active" aria-current="page" data-track="nav_widgets">Widgets</a>
   </div>
-    <a class="btn" href="https://www.tiktok.com/@deswithella" target="_blank" rel="noopener noreferrer">Follow on Tiktok</a>
+    <a class="btn" href="https://www.tiktok.com/@deswithella" target="_blank" rel="noopener noreferrer" data-track="follow_tiktok">Follow on Tiktok</a>
   </div>
 </nav>
 
@@ -442,7 +442,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <header class="page-header">
     <div>
-      <a class="back-btn" href="../widgets/">&larr; Back to widgets</a>
+      <a class="back-btn" data-track="back_to_widgets" href="../widgets/">&larr; Back to widgets</a>
       <h1>Monochrome Widgets</h1>
       <p class="header-note">Copy a link, then paste it into Notion and choose Create embed.</p>
     </div>
@@ -453,14 +453,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="preview"><iframe data-box="0 386 1000 228" src="monochrome-gamer/flip-clock.html" title="Flip clock preview" loading="lazy" tabindex="-1"></iframe></div>
       <div class="card-head">
         <h2 class="card-name">Flip clock</h2>
-        <button class="copy-icon" type="button" data-copy="https://deswithella.github.io/notion-widgets/monochrome-gamer/flip-clock.html" aria-label="Copy link to Flip clock" title="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+        <button class="copy-icon" type="button" data-copy="https://deswithella.github.io/notion-widgets/monochrome-gamer/flip-clock.html" data-widget="Flip clock" data-track="copy_icon" aria-label="Copy link to Flip clock" title="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
       </div>
     </article>
     <article class="card">
       <div class="preview"><iframe data-box="0 344 1000 313" src="monochrome-gamer/study-timer.html" title="Study timer preview" loading="lazy" tabindex="-1"></iframe></div>
       <div class="card-head">
         <h2 class="card-name">Study timer</h2>
-        <button class="copy-icon" type="button" data-copy="https://deswithella.github.io/notion-widgets/monochrome-gamer/study-timer.html" aria-label="Copy link to Study timer" title="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+        <button class="copy-icon" type="button" data-copy="https://deswithella.github.io/notion-widgets/monochrome-gamer/study-timer.html" data-widget="Study timer" data-track="copy_icon" aria-label="Copy link to Study timer" title="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
       </div>
     </article>
   </section>
@@ -546,6 +546,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     btn.addEventListener('click', function () {
       var text = btn.getAttribute('data-copy');
       var done = function () {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: 'widget_copy', widget_name: btn.getAttribute('data-widget') });
         btn.innerHTML = CHECK;
         btn.setAttribute('aria-label', 'Copied');
         setTimeout(function () {
