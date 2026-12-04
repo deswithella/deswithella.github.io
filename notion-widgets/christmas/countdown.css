@@ -29,9 +29,10 @@ html, body {
 }
 
 .cd-wrap {
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 20px 16px 28px;
+  width: 100%;
+  margin: 0;
+  padding: 12px;
+  container-type: inline-size;
 }
 
 /* ---------- Hero, like the banner on the Notion page ---------- */
@@ -39,7 +40,7 @@ html, body {
   position: relative;
   background: var(--cream);
   border-radius: var(--radius);
-  padding: 22px 24px 20px;
+  padding: 28px 20px 24px;
   text-align: center;
   overflow: hidden;
   border: 1px solid var(--line);
@@ -78,8 +79,9 @@ html, body {
 /* Big headline: "X days to go" */
 .cd-headline {
   margin: 0;
-  font-size: 56px;
-  line-height: 1.05;
+  font-size: 14cqi;          /* scales with the container so it spans the width */
+  line-height: 1.2;          /* room for descenders (y, g) */
+  text-wrap: balance;
   font-weight: 700;
   color: var(--ink);
 }
@@ -114,7 +116,7 @@ html, body {
 .cd-sub {
   font-size: 14px;
   color: var(--muted);
-  margin: 10px 0 0;
+  margin: 16px 0 0;
 }
 
 .cd-deco {
@@ -316,7 +318,6 @@ html, body {
 
 /* Small screens: tighten up */
 @media (max-width: 520px) {
-  .cd-headline { font-size: 40px; }
   .cd-tile, .cd-cell { min-height: 70px; padding: 6px 6px 8px; }
   .cd-num { font-size: 13px; }
   .cd-icon { width: 18px; height: 18px; }
