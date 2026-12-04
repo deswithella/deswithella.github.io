@@ -327,3 +327,17 @@ a { color: inherit; text-decoration: none; }
   color: #FFFFFF;
   font-weight: 400;
 }
+
+/* Theme colour swatches on the widgets page */
+.swatches {
+  display: flex;
+  gap: 8px;
+  padding: 22px 28px 0;
+}
+
+.swatches span {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+}
